@@ -1,0 +1,53 @@
+﻿@model user_information.Models.UserInfo
+ 
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Enter User Information</title>
+</head>
+<body>
+    <h2>Enter Your Information</h2>
+ 
+    @using (Html.BeginForm()) 
+    {
+        <div>
+            <label for="Name">Name:</label>
+            @Html.TextBoxFor(model => model.Name)
+        </div>
+ 
+        <div>
+            <label for="Surname">Surname:</label>
+            @Html.TextBoxFor(model => model.Surname)
+        </div>
+ 
+        <div>
+            <input type="submit" value="Submit" />
+        </div>
+    }
+ 
+    @if (Model != null && !string.IsNullOrEmpty(Model.Name) && !string.IsNullOrEmpty(Model.Surname))
+    {
+        <h3>You have entered:</h3>
+        <p>Name: @Model.Name</p>
+        <p>Surname: @Model.Surname</p>
+    }
+</body>
+</html>
+
+
+ 
+<!DOCTYPE html>
+<html>
+<head>
+    <title>User Information Submitted</title>
+</head>
+<body>
+    <h2>Submitted Information</h2>
+ 
+    <p>Name: @Model.Name</p>
+    <p>Surname: @Model.Surname</p>
+ 
+    <p><a href="@Url.Action("Index", "Home")">Back to Form</a></p>
+</body>
+</html>
+

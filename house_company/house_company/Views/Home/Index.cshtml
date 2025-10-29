@@ -1,0 +1,24 @@
+﻿@model house_company.Models.HouseInfo
+
+<h3>Submitted House Information</h3>
+<p>House Type: @Model.HouseType</p>
+<p>Location: @Model.Location</p>
+
+<div>
+    <label for="HouseType">House Type:</label>
+    @Html.TextBoxFor(model => model.HouseType)
+</div>
+
+<div>
+    <label for="Location">Location:</label>
+    @Html.TextBoxFor(model => model.Location)
+</div>
+
+<div>
+    <input type="submit" value="Submit" />
+</div>
+
+
+<h3>Submitted House Information</h3>
+<p>House Type: @Model.HouseType</p>
+<p>Location: @Model.Location</p>
